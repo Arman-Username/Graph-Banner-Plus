@@ -1,0 +1,9 @@
+{
+  "id": "graph-banner-plus",
+  "name": "Graph Banner Plus",
+  "version": "1.5.2",
+  "minAppVersion": "1.7.2",
+  "description": "Display a local graph banner in the note header, with configurable size and file include/exclude filters.",
+  "author": "you",
+  "isDesktopOnly": false
+}

@@ -1,0 +1,10 @@
+{
+  "bannerHeight": "60vh",
+  "marginBottom": 16,
+  "showInEditMode": true,
+  "showInReadMode": true,
+  "interactiveByDefault": true,
+  "include": "",
+  "exclude": "",
+  "debug": true
+}

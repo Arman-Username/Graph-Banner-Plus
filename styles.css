@@ -1,0 +1,96 @@
+/* Graph Banner Plus — uses native localgraph view-content */
+:root {
+  --gbp-banner-height: 40vh;
+  --gbp-margin-bottom: 16px;
+  --banner-height: 40vh;
+  --banner-margin-bottom: 16px;
+}
+
+.graph-banner-content,
+.gbp-graph-content {
+  position: relative;
+  width: auto;
+  height: var(--gbp-banner-height, var(--banner-height, 40vh)) !important;
+  margin-block-end: var(--gbp-margin-bottom, var(--banner-margin-bottom, 16px));
+  border: 2px solid transparent;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--background-secondary, var(--background-primary));
+}
+
+/* view-content is the banner itself, so view-header hidden */
+.graph-banner-content > .view-header,
+.gbp-graph-content > .view-header { display: none !important; }
+
+.graph-banner-content > .view-content,
+.gbp-graph-content > .view-content {
+  width: 100%;
+  height: 100%;
+}
+
+/* overlay — matches original plugin */
+.graph-banner-content > .graph-banner-overlay,
+.gbp-graph-content > .graph-banner-overlay,
+.graph-banner-content > .gbp-overlay,
+.gbp-graph-content > .gbp-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* interactive border */
+.graph-banner-content[data-interactive="true"],
+.gbp-graph-content[data-interactive="true"] {
+  border-color: var(--color-accent);
+}
+
+/* when interactive, overlay hidden and canvas gets pointer events */
+.graph-banner-content[data-interactive="true"] > .graph-banner-overlay,
+.gbp-graph-content[data-interactive="true"] > .graph-banner-overlay,
+.graph-banner-content[data-interactive="true"] > .gbp-overlay,
+.gbp-graph-content[data-interactive="true"] > .gbp-overlay {
+  display: none;
+}
+
+.graph-banner-content[data-interactive="true"] canvas,
+.gbp-graph-content[data-interactive="true"] canvas {
+  pointer-events: auto;
+  cursor: grab;
+}
+.graph-banner-content[data-interactive="true"]:active canvas,
+.gbp-graph-content[data-interactive="true"]:active canvas { cursor: grabbing; }
+
+.graph-banner-content:not([data-interactive="true"]) canvas,
+.gbp-graph-content:not([data-interactive="true"]) canvas {
+  pointer-events: none;
+}
+
+/* hidden state */
+.hidden, .gbp-hidden { display: none !important; }
+
+/* graph controls: hidden by default (is-close), visible when setting enabled */
+.graph-controls.is-close { opacity: 0; pointer-events: none; }
+.graph-banner-content .graph-controls,
+.gbp-graph-content .graph-controls {
+  z-index: 3;
+  max-height: 100%;
+  overflow: auto;
+}
+.gbp-graph-content .graph-controls:not(.is-close),
+.graph-banner-content .graph-controls:not(.is-close) {
+  opacity: 1;
+  pointer-events: auto;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 6px;
+}
+
+/* Prevents layout shift — matches original */
+.inline-title:not(.markdown-embed-content .inline-title):not(:has(+ .graph-banner-content)):not(:has(+ .gbp-graph-content)) {
+  margin-block-end: calc(
+    var(--gbp-banner-height, var(--banner-height, 40vh)) + var(--gbp-margin-bottom, var(--banner-margin-bottom, 16px))
+    + var(--inline-title-margin-bottom)
+  );
+}
